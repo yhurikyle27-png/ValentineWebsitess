@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖 Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff5fa2, #ffd6e8);
+  font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(255,0,120,0.3);
+  max-width: 340px;
+  position: relative; 
+}
+
+h1 {
+  color: #ff2f92;
+}
+
+img {
+  width: 220px;
+  border-radius: 20px;
+  margin: 20px 0;
+}
+
+button {
+  font-size: 16px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  margin: 6px;
+}
+
+#yes {
+  background: #ff2f92;
+  color: white;
+}
+
+#no {
+  background: #bdbdbd;
+  color: white;
+  position: absolute;
+}
+
+.action {
+  background: #ff5fa2;
+  color: white;
+  width: 100%;
+}
+
+.hidden {
+  display: none;
+}
+
+.content {
+  font-size: 14px;
+  color: #444;
+  margin-top: 15px;
+  max-height: 200px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.kiss {
+  position: absolute;
+  font-size: 40px;
+  animation: float 2s ease-out forwards;
+}
+
+@keyframes float {
+  0% { transform: scale(0.5) translateY(0); opacity: 1; }
+  100% { transform: scale(1.5) translateY(-150px); opacity: 0; }
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- PAGE 1 -->
+  <div id="page1">
+    <h1>💌<br>Hi Mylove!! Will you be my Valentine? <3</h1>
+    <img id="cat" src="https://i.imgur.com/kThp08v.jpeg">
+    <br>
+    <button id="yes" onclick="goNext()">Yes 😍</button>
+    <button id="no" onmouseover="moveNo()">No 🙄</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="hidden">
+    <h1>I love you so much my lovelovee 💖</h1>
+    <img src="https://i.imgur.com/Xs5kF5V.jpeg">
+
+    <button class="action" onclick="showLetter()">💌 Love Letter</button>
+    <button class="action" onclick="showReasons()">💖 50 Reasons Why I Love You</button>
+    <button class="action" onclick="kiss()">😘 Kiss</button>
+
+    <div id="content" class="content"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">chammmylovee</div>
+
+</div>
+
+<script>
+function moveNo() {
+  const no = document.getElementById("no");
+  no.style.left = Math.random() * 200 + "px";
+  no.style.top = Math.random() * 200 + "px";
+
+  // تغییر عکس وقتی No زده می‌شود
+  document.getElementById("cat").src = "https://i.imgur.com/Dvt0EBU.gif";
+}
+
+function goNext() {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+}
+
+function showLetter() {
+  document.getElementById("content").innerHTML = `
+  <b>My Love,</b><br><br>
+
+  I'm sitting here trying to put into words all these feelings I've got bubbling up.
+  It's like I've been on this crazy love journey that started the moment I met you,
+  and there's no end in sight.
+  <br><br>
+
+  Honestly, you're not just a part of my life now — you're my whole world.
+  <br><br>
+
+  Your smile? Totally the highlight of my day.
+  And your laugh? It's like the best music to my ears.
+  Every single moment with you is something I just want to hold onto forever.
+  You've shown me what it's like to be truly in love,
+  and I can't thank you enough.
+  <br><br>
+
+  It's amazing how you just get me, sometimes even before I've figured out
+  how to say what I'm thinking.
+  You make me feel so loved, so safe.
+  You're like my personal inspiration, pushing me to go after my dreams
+  just like you do with yours.
+  <br><br>
+
+  So, as I'm writing this, just know that I love you more than I could ever put into words.
+  I'm so excited to live this life with you and be together.
+  You really are my everything.
+  <br><br>
+
+  <b>I will love you forever, no matter what happens. ❤️</b>
+  `;
+}
+
+function showReasons() {
+  document.getElementById("content").innerHTML = `
+  <ol>
+    <li>Your smile makes my day</li>
+    <li>You understand me</li>
+    <li>You make me laugh</li>
+    <li>You care about me</li>
+    <li>You are beautiful inside and out</li>
+    <li>You support me</li>
+    <li>You believe in me</li>
+    <li>You make me feel safe</li>
+    <li>You inspire me</li>
+    <li>You are kind</li>
+    <li>You are smart</li>
+    <li>You are cute</li>
+    <li>You listen to me</li>
+    <li>You make everything better</li>
+    <li>You are patient</li>
+    <li>You are honest</li>
+    <li>You are special</li>
+    <li>You are my best friend</li>
+    <li>You are my peace</li>
+    <li>You are my happiness</li>
+    <li>Your voice comforts me</li>
+    <li>Your laugh is adorable</li>
+    <li>You motivate me</li>
+    <li>You complete me</li>
+    <li>You respect me</li>
+    <li>You make me feel loved</li>
+    <li>You are thoughtful</li>
+    <li>You surprise me</li>
+    <li>You care about my feelings</li>
+    <li>You make my heart race</li>
+    <li>You make me proud</li>
+    <li>You are warm-hearted</li>
+    <li>You are my sunshine</li>
+    <li>You are my dream</li>
+    <li>You make me feel lucky</li>
+    <li>You calm me down</li>
+    <li>You make me stronger</li>
+    <li>You are unique</li>
+    <li>You are my favorite person</li>
+    <li>You make love feel easy</li>
+    <li>You are my comfort</li>
+    <li>You are my joy</li>
+    <li>You make life sweeter</li>
+    <li>You are my forever</li>
+    <li>You are my heart</li>
+    <li>You make me feel alive</li>
+    <li>You are my everything</li>
+    <li>You are my Valentine</li>
+    <li>I love you ❤️</li>
+  </ol>
+  `;
+}
+
+function kiss() {
+  const kiss = document.createElement("div");
+  kiss.className = "kiss";
+  kiss.innerText = "💋";
+  kiss.style.left = Math.random() * 80 + "vw";
+  kiss.style.top = "70vh";
+  document.body.appendChild(kiss);
+
+  setTimeout(() => kiss.remove(), 2000);
+}
+</script>
+
+</body>
+</html>
